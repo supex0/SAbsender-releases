@@ -34,6 +34,14 @@
 - **Удалённое управление через собственного Telegram-бота**: старт/пауза задач, сводка очередей и моментальные уведомления о завершении рассылки или ошибках прямо в ваш Telegram.
 - **Нативная скорость и нулевая нагрузка**: интерфейсы в системном трее написаны на чистом **Swift/AppKit** для macOS и **C# .NET WinForms** для Windows — открываются мгновенно и почти не расходуют оперативную память.
 
+### 📸 Интерфейс программы / Screenshots
+
+| Дашборд и SMART-очередь | Аккаунты (Telegram · WhatsApp · MAX) |
+|---|---|
+| ![Дашборд и SMART-очередь](https://raw.githubusercontent.com/supex0/SAbsender-releases/main/assets/screenshots/01-dashboard.png) | ![Мультимессенджерные аккаунты](https://raw.githubusercontent.com/supex0/SAbsender-releases/main/assets/screenshots/02-accounts.png) |
+| **Настройки SMART-антибана** | **Карточки товаров со Spintax** |
+| ![Правила антибана и интервалы](https://raw.githubusercontent.com/supex0/SAbsender-releases/main/assets/screenshots/03-smart-rules.png) | ![Карточки товаров](https://raw.githubusercontent.com/supex0/SAbsender-releases/main/assets/screenshots/04-cards.png) |
+
 ---
 
 ## 💳 Тарифы и цены / Pricing
@@ -61,7 +69,7 @@
 
 ## ⬇️ Скачать и установить
 
-1. Перейдите в раздел **[Latest Release (`v27.1.2`)](https://github.com/supex0/SAbsender-releases/releases/latest)** и скачайте архив для вашей системы:
+1. Перейдите в раздел **[Latest Release (`v27.1.3`)](https://github.com/supex0/SAbsender-releases/releases/latest)** и скачайте архив для вашей системы:
    - **macOS (Apple Silicon M1 / M2 / M3 / M4):** `SAbsender_macOS_v*_ARM64.zip`
    - **Windows 10 / 11 (64-bit):** `SAbsender_Desktop_v*_Windows_x64.zip`
 2. Распакуйте в **локальную папку** (например `~/SAbsender` на Mac или `C:\SAbsender` / `D:\SAbsender` на Windows — не запускайте из папок автосинхронизации iCloud / Google Drive во избежание блокировки БД).
