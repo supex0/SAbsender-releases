@@ -1,0 +1,961 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SAbsender — Программа для рассылки в Telegram, WhatsApp и MAX (macOS и Windows)</title>
+  <meta name="description" content="SAbsender — нативная программа для автоматической рассылки сообщений и объявлений в Telegram, WhatsApp и MAX на macOS (Apple Silicon) и Windows 10/11. SMART-антибан, прокси, без Electron.">
+  <link rel="canonical" href="https://supex0.github.io/SAbsender-releases/">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#141416">
+  <!-- Google Search Console / Yandex Webmaster verification meta tag goes here -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:site_name" content="SAbsender">
+  <meta property="og:title" content="SAbsender — Программа для рассылки в Telegram, WhatsApp и MAX">
+  <meta property="og:description" content="Нативная программа для автоматической рассылки по группам и чатам в Telegram, WhatsApp и MAX на macOS и Windows. 0% Electron, SMART-антибан и локальное хранение сессий.">
+  <meta property="og:url" content="https://supex0.github.io/SAbsender-releases/">
+  <meta property="og:image" content="https://supex0.github.io/SAbsender-releases/assets/screenshots/01-dashboard.png">
+  <meta property="og:image:width" content="1024">
+  <meta property="og:image:height" content="648">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SAbsender — Программа для рассылки в Telegram, WhatsApp и MAX">
+  <meta name="twitter:description" content="Нативная программа для автоматической рассылки в Telegram, WhatsApp и MAX на macOS (Apple Silicon) и Windows 10/11. SMART-антибан, прокси, без Electron.">
+  <meta name="twitter:image" content="https://supex0.github.io/SAbsender-releases/assets/screenshots/01-dashboard.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "SAbsender",
+        "description": "Нативная программа для автоматической рассылки сообщений и объявлений в Telegram, WhatsApp и MAX на macOS (Apple Silicon) и Windows 10/11.",
+        "operatingSystem": "macOS (Apple Silicon ARM64), Windows 10, Windows 11 (x64)",
+        "applicationCategory": "BusinessApplication",
+        "softwareVersion": "27.6.2",
+        "url": "https://supex0.github.io/SAbsender-releases/",
+        "downloadUrl": "https://github.com/supex0/SAbsender-releases/releases/latest",
+        "screenshot": "https://supex0.github.io/SAbsender-releases/assets/screenshots/01-dashboard.png",
+        "sameAs": [
+          "https://github.com/supex0/SAbsender-releases",
+          "https://t.me/Sabsender_bot"
+        ],
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "RUB"
+          },
+          {
+            "@type": "Offer",
+            "name": "Messengers Pro",
+            "price": "600",
+            "priceCurrency": "RUB"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Как делать рассылку одновременно в Telegram, WhatsApp и MAX?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Подключите аккаунты нужных мессенджеров в разделе «Аккаунты», выберите целевые чаты и группы во вкладке «Группы» (можно фильтровать по мессенджеру, оператору и прокси), прикрепите карточки товаров или объявлений и правило с интервалами в «Задачи» — SMART-планировщик автоматически распределит отправку по всем площадкам."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "За 600 ₽ я покупаю программу навсегда или это ежемесячная подписка? Что будет через 6 месяцев?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "600 ₽ — это единоразовая покупка самой десктопной программы Messengers Pro для Windows или macOS (включая 6 месяцев обновлений). Через 6 месяцев функционал программы не отключается, но поддержка и выход обновлений прекращаются: если Telegram, WhatsApp или MAX изменят способ отправки сообщений со своей стороны, отправка в этот мессенджер на старой сборке перестанет работать до обновления."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Чем отличается Team Desktop (1 000 ₽/мес) от Server ZeroConfig в Docker?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Team Desktop (1 000 ₽ / мес или 5 000 ₽ / 6 мес) работает только внутри десктопных приложений Windows и macOS (добавляет безлимит пользователей-операторов, безлимит админов бота и работу до 3 ПК). Серверная версия ZeroConfig для развёртывания в Docker на Linux или Windows предназначена для крупных размещений — она требует предварительного тестирования и настройки под задачу, поэтому её стоимость обсуждается индивидуально в ЛС с @supex0."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Насколько безопасно хранить свои аккаунты Telegram и WhatsApp в программе?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Программа работает полностью локально на вашем ПК (или вашем сервере) и никуда не передаёт сессии мессенджеров. Публичный репозиторий supex0/SAbsender-releases содержит только готовые десктоп-сборки, каждая из которых автоматически проверяется на отсутствие ключей, токенов, пользовательских баз и приватного кода; проверка лицензий основана на асимметричной криптографии Ed25519."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #141416;
+      --surface: #1c1c1e;
+      --surface-elevated: #242426;
+      --surface-hover: #2c2c2e;
+      --border: #2c2c2e;
+      --border-strong: #3a3a3c;
+      --text: #f5f5f7;
+      --text-secondary: #a1a1a6;
+      --text-muted: #8e8e93;
+      --accent: #0a84ff;
+      --accent-hover: #3395ff;
+      --green: #30d158;
+      --amber: #ffd60a;
+      --radius: 12px;
+      --radius-sm: 8px;
+      --max-width: 1120px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      color: var(--accent-hover);
+      text-decoration: underline;
+    }
+
+    a:focus-visible,
+    summary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 6px;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      padding: 0.12em 0.38em;
+      background: var(--surface-elevated);
+      border: 1px solid var(--border);
+      border-radius: 5px;
+      color: var(--text);
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(20, 20, 22, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 60px;
+      flex-wrap: wrap;
+      padding-top: 8px;
+      padding-bottom: 8px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
+
+    .brand:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.92rem;
+    }
+
+    .nav a {
+      color: var(--text-secondary);
+    }
+
+    .nav a:hover {
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 40px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      margin-bottom: 20px;
+    }
+
+    .hero-badge strong {
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    h1 {
+      margin: 0 auto 16px;
+      max-width: 840px;
+      font-size: clamp(1.85rem, 4vw, 2.85rem);
+      line-height: 1.15;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+    }
+
+    .hero-lead {
+      margin: 0 auto 28px;
+      max-width: 720px;
+      color: var(--text-secondary);
+      font-size: clamp(1rem, 2vw, 1.14rem);
+    }
+
+    .hero-subtitle {
+      margin: -14px auto 28px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .cta-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-hover);
+      border-color: #48484a;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      border-color: var(--accent-hover);
+      color: #ffffff;
+    }
+
+    .btn-green {
+      background: rgba(48, 209, 88, 0.12);
+      border-color: rgba(48, 209, 88, 0.35);
+      color: #5de07d;
+    }
+
+    .btn-green:hover {
+      background: rgba(48, 209, 88, 0.2);
+      border-color: rgba(48, 209, 88, 0.5);
+      color: #7ee898;
+    }
+
+    .hero-frame {
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      overflow: hidden;
+      margin: 0 auto;
+      max-width: 1024px;
+    }
+
+    .hero-frame img {
+      width: 100%;
+    }
+
+    /* Sections */
+    .section {
+      padding: 48px 0;
+      border-top: 1px solid var(--border);
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+      letter-spacing: -0.02em;
+      font-weight: 700;
+    }
+
+    .section-lead {
+      margin: 0 0 28px;
+      color: var(--text-secondary);
+      max-width: 720px;
+    }
+
+    /* Feature Grid */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .card p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    .card ul {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    .card li + li {
+      margin-top: 5px;
+    }
+
+    /* Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 16px;
+    }
+
+    figure.shot {
+      margin: 0;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    figure.shot img {
+      width: 100%;
+      border-bottom: 1px solid var(--border);
+    }
+
+    figure.shot figcaption {
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    /* Pricing Table */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 720px;
+      font-size: 0.93rem;
+    }
+
+    th, td {
+      padding: 14px 16px;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-elevated);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 0.88rem;
+      white-space: nowrap;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    td strong {
+      color: var(--text);
+    }
+
+    .note-box {
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--amber);
+      border-radius: var(--radius-sm);
+      padding: 16px 18px;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .note-box strong {
+      color: var(--text);
+    }
+
+    .note-box ul {
+      margin: 8px 0 0;
+      padding-left: 18px;
+    }
+
+    .note-box li + li {
+      margin-top: 4px;
+    }
+
+    /* Download */
+    .download-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .dl-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .dl-card h3 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    .dl-meta {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      flex: 1;
+    }
+
+    .steps {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+
+    .steps li + li {
+      margin-top: 8px;
+    }
+
+    .steps strong {
+      color: var(--text);
+    }
+
+    /* Accordion FAQ */
+    .accordion {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .accordion details {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .accordion summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.6ch;
+      padding: 16px 18px;
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .accordion summary:hover {
+      background: var(--surface-hover);
+    }
+
+    .accordion summary::marker,
+    .accordion summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .accordion summary::before {
+      content: "";
+      inline-size: 1em;
+      block-size: 1em;
+      flex-shrink: 0;
+      background-color: var(--text-secondary);
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat center / contain;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E") no-repeat center / contain;
+      rotate: -90deg;
+    }
+
+    .accordion details[open] > summary::before {
+      rotate: 0deg;
+      background-color: var(--accent);
+    }
+
+    .accordion details::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      contain: layout;
+    }
+
+    .accordion details:not([open])::details-content {
+      block-size: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .accordion summary::before {
+        transition: rotate 0.2s ease, background-color 0.2s ease;
+      }
+
+      .accordion details::details-content {
+        transition: block-size, content-visibility, display;
+        transition-duration: 0.25s;
+        transition-timing-function: ease-in-out;
+        transition-behavior: allow-discrete;
+      }
+    }
+
+    .faq-body {
+      padding: 0 18px 18px;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    .faq-body p {
+      margin: 0;
+    }
+
+    /* English summary */
+    .en-list {
+      margin: 12px 0 0;
+      padding-left: 18px;
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    .en-list li + li {
+      margin-top: 6px;
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 40px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      color: var(--text-secondary);
+    }
+
+    .footer-links a:hover {
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>SAbsender</span>
+      </a>
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#features">Возможности</a>
+        <a href="#screenshots">Скриншоты</a>
+        <a href="#pricing">Тарифы</a>
+        <a href="#download">Скачать</a>
+        <a href="#faq">FAQ</a>
+        <a href="#en">EN</a>
+        <a href="https://github.com/supex0/SAbsender-releases">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-badge">
+          <strong id="latest-version">v27.6.2</strong>
+          <span>· Нативные релизы для macOS и Windows</span>
+        </div>
+        <h1>SAbsender — программа для рассылки в Telegram, WhatsApp и MAX</h1>
+        <p class="hero-lead">
+          Локальная автоматическая рассылка сообщений и объявлений по группам, чатам и барахолкам с умным SMART-планировщиком, антиспам-карантином и прокси на каждый аккаунт.
+        </p>
+        <p class="hero-subtitle">macOS Apple Silicon (ARM64) · Windows 10 / 11 (x64) · 0% Electron · 0.0% CPU в простое</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/supex0/SAbsender-releases/releases/latest">Скачать для macOS / Windows</a>
+          <a class="btn" href="https://github.com/supex0/SAbsender-releases">Репозиторий на GitHub</a>
+          <a class="btn btn-green" href="https://t.me/Sabsender_bot" rel="noopener noreferrer">Trial 3 дня в @Sabsender_bot</a>
+        </div>
+        <div class="hero-frame">
+          <img src="assets/screenshots/01-dashboard.png" alt="Дашборд и SMART-очередь SAbsender для рассылки в Telegram, WhatsApp и MAX" width="1024" height="648" fetchpriority="high">
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <h2>Почему выбирают SAbsender</h2>
+        <p class="section-lead">
+          Все сессии аккаунтов, прокси и базы объявлений остаются строго на вашем компьютере. Никаких облачных подписок за каждый чат и тяжёлых браузерных движков.
+        </p>
+        <div class="feature-grid">
+          <article class="card">
+            <h3>Единый центр рассылок в 3 мессенджера</h3>
+            <p>Подключайте личные аккаунты <strong>Telegram</strong> (прямой MTProto без эмулятора), <strong>WhatsApp</strong> (QR-сессия без открытого браузера) и <strong>MAX</strong> (быстрый бинарный протокол v10) и работайте со всеми площадками из одного окна.</p>
+          </article>
+          <article class="card">
+            <h3>Умный SMART-планировщик с антибаном</h3>
+            <ul>
+              <li>Случайные интервалы, стартовые задержки и расписание по часовому поясу.</li>
+              <li><strong>Пропуск при тишине (<code>external_msg_skip</code>)</strong>: не спамит повторно в пустой чат.</li>
+              <li>Ротация разных объявлений, фото и шаблонов подвалов с лимитами за период.</li>
+              <li>Поддержка <strong>SOCKS5, HTTP(S) и IPv6 прокси</strong> отдельно для каждого аккаунта.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Двухступенчатый антиспам-контроль</h3>
+            <p>После отправки программа проверяет, не удалил ли сообщение антиспам-бот или модератор чата, фиксирует причину ограничения (подписка на канал, запрет рекламы, лимит) и автоматически ставит проблемную группу в карантин.</p>
+          </article>
+          <article class="card">
+            <h3>Управление через Telegram-бота</h3>
+            <p>Запуск и пауза задач, сводка очередей и мгновенные уведомления о завершении рассылки или ошибках прямо в вашем личном Telegram-боте.</p>
+          </article>
+          <article class="card">
+            <h3>Нативная скорость без Electron</h3>
+            <p>Оболочки системного трея написаны на чистом <strong>Swift/AppKit</strong> (macOS) и <strong>C# .NET WinForms</strong> (Windows) — запускаются мгновенно, используют минимум памяти и показывают <code>0.0% CPU</code> в простое.</p>
+          </article>
+          <article class="card">
+            <h3>Локальность и безопасность</h3>
+            <p>Сессии и база SQLite хранятся локально. Публичный репозиторий <a href="https://github.com/supex0/SAbsender-releases">SAbsender-releases</a> содержит только проверенные сборки без ключей, токенов и приватного кода; лицензии защищены Ed25519.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots" class="section">
+      <div class="container">
+        <h2>Интерфейс программы</h2>
+        <p class="section-lead">
+          Компактная тёмная панель управления открывается в браузере локально из системного меню / трея.
+        </p>
+        <div class="gallery-grid">
+          <figure class="shot">
+            <img src="assets/screenshots/02-accounts.png" alt="Подключение аккаунтов Telegram, WhatsApp и MAX в SAbsender" width="1024" height="648" loading="lazy">
+            <figcaption>Мультимессенджерные аккаунты: Telegram, WhatsApp и MAX в одном списке</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/screenshots/03-smart-rules.png" alt="Настройки правил SMART-антибана, интервалов и расписания" width="1024" height="648" loading="lazy">
+            <figcaption>Настройки SMART-антибана, случайных интервалов и расписания</figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/screenshots/04-cards.png" alt="Карточки товаров и объявлений для ротации в рассылках" width="1024" height="648" loading="lazy">
+            <figcaption>Карточки товаров и объявлений с ротацией фото и текста</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <div class="container">
+        <h2>Тарифы и цены</h2>
+        <p class="section-lead">
+          Начните бесплатно на тарифе Free или активируйте полный 3-дневный Trial за 10 секунд через <a href="https://t.me/Sabsender_bot" rel="noopener noreferrer">@Sabsender_bot</a>.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Тариф</th>
+                <th>Стоимость</th>
+                <th>Возможности</th>
+                <th>Условия работы</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Free</strong></td>
+                <td><strong>0 ₽</strong><br>бесплатно навсегда</td>
+                <td>1 аккаунт мессенджера (TG / WA / MAX), до 5 чатов/групп, до 5 задач, безлимит карточек, правил и шаблонов</td>
+                <td>Локально на Windows или macOS (1 пользователь, без ограничений по сроку)</td>
+              </tr>
+              <tr>
+                <td><strong>Trial</strong></td>
+                <td><strong>0 ₽ на 3 дня</strong></td>
+                <td>Полное снятие лимитов в мессенджерах на 3 дня для проверки всех функций перед покупкой</td>
+                <td>Автоматически выдаётся в <a href="https://t.me/Sabsender_bot" rel="noopener noreferrer">@Sabsender_bot</a></td>
+              </tr>
+              <tr>
+                <td><strong>Messengers Pro</strong></td>
+                <td><strong>600 ₽</strong><br>единоразово за продукт<br>(включены 6 мес. обновлений)</td>
+                <td>Безлимит аккаунтов, групп и задач в Telegram + WhatsApp + MAX, SMART-антибан, антиспам-карантин, прокси на каждый аккаунт, управление из Telegram-бота</td>
+                <td>macOS и Windows (1 активный ПК с переносом). Через 6 мес. программа не отключается, но обновления и поддержка прекращаются</td>
+              </tr>
+              <tr>
+                <td><strong>Team Desktop</strong></td>
+                <td><strong>1 000 ₽ / мес</strong><br>или <strong>5 000 ₽ / 6 мес</strong></td>
+                <td>Все возможности Messengers Pro + безлимит операторов с раздельными кабинетами, безлимит админов Telegram-бота, приоритетная поддержка</td>
+                <td>Только приложения Windows и macOS (до 3 ПК с командой, без Linux/Docker ZeroConfig). Подключение у <a href="https://t.me/supex0" rel="noopener noreferrer">@supex0</a></td>
+              </tr>
+              <tr>
+                <td><strong>Server ZeroConfig</strong></td>
+                <td><strong>Обсуждается в ЛС</strong><br>(<a href="https://t.me/supex0" rel="noopener noreferrer">@supex0</a>)</td>
+                <td>Автономная серверная сборка 24/7 в Docker (Linux или Windows Server), преднастройка, нагрузочное тестирование и сопровождение</td>
+                <td>Для крупных размещений и высоких объёмов с отдельной конфигурацией</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="note-box">
+          <strong>Важно про единоразовую покупку Messengers Pro за 600 ₽:</strong>
+          <ul>
+            <li>600 ₽ — это единоразовая оплата за сам десктопный продукт, а не автоматическая подписка. В стоимость включены <strong>6 месяцев обновлений программы и поддержки протоколов</strong>.</li>
+            <li>После 6 месяцев программа и оплаченный функционал <strong>не отключаются</strong>, но поддержка и выход обновлений прекращаются.</li>
+            <li>Если Telegram, WhatsApp или MAX изменят протокол отправки сообщений, для восстановления совместимости потребуется актуальное обновление.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="download" class="section">
+      <div class="container">
+        <h2>Скачать и установить</h2>
+        <p class="section-lead">
+          Актуальные сборки всегда доступны в разделе <a href="https://github.com/supex0/SAbsender-releases/releases/latest">GitHub Releases</a>.
+        </p>
+        <div class="download-grid">
+          <div class="dl-card">
+            <h3>macOS (Apple Silicon)</h3>
+            <p class="dl-meta">Архив <code>SAbsender_macOS_v*_ARM64.zip</code> для чипов Apple Silicon M1 / M2 / M3 / M4.</p>
+            <a id="dl-mac" class="btn btn-primary" href="https://github.com/supex0/SAbsender-releases/releases/latest">Скачать для macOS</a>
+          </div>
+          <div class="dl-card">
+            <h3>Windows 10 / 11 (64-bit)</h3>
+            <p class="dl-meta">Архив <code>SAbsender_Desktop_v*_Windows_x64.zip</code> с нативной оболочкой .NET WinForms.</p>
+            <a id="dl-win" class="btn btn-primary" href="https://github.com/supex0/SAbsender-releases/releases/latest">Скачать для Windows</a>
+          </div>
+        </div>
+        <ol class="steps">
+          <li>Перейдите в раздел <a href="https://github.com/supex0/SAbsender-releases/releases/latest"><strong>Latest Release</strong></a> и скачайте архив для macOS ARM64 или Windows x64.</li>
+          <li>Распакуйте в <strong>локальную папку</strong> (например <code>~/SAbsender</code> на Mac или <code>C:\SAbsender</code> / <code>D:\SAbsender</code> на Windows — не запускайте из папок автосинхронизации iCloud / Google Drive).</li>
+          <li>Запустите <code>SAbsender.app</code> или <code>SAbsender.exe</code>. На macOS при первом запуске: правый клик → Открыть (либо <code>xattr -cr ~/SAbsender/SAbsender.app</code>).</li>
+          <li>Активируйте бесплатный 3-дневный Trial или купите <strong>Messengers Pro (600 ₽)</strong> в <a href="https://t.me/Sabsender_bot" rel="noopener noreferrer">@Sabsender_bot</a>. По вопросам Team Desktop или Docker ZeroConfig пишите <a href="https://t.me/supex0" rel="noopener noreferrer">@supex0</a>.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="faq" class="section" aria-labelledby="faq-heading">
+      <div class="container">
+        <h2 id="faq-heading">Частые вопросы (FAQ)</h2>
+        <div class="accordion">
+          <details>
+            <summary>Как делать рассылку одновременно в Telegram, WhatsApp и MAX?</summary>
+            <div class="faq-body">
+              <p>Подключите аккаунты нужных мессенджеров в разделе <strong>Аккаунты</strong>, выберите целевые чаты и группы во вкладке <strong>Группы</strong> (можно фильтровать по мессенджеру, оператору и прокси), прикрепите карточки товаров/объявлений и правило с интервалами в <strong>Задачи</strong> — SMART-планировщик автоматически распределит отправку по всем площадкам.</p>
+            </div>
+          </details>
+          <details>
+            <summary>За 600 ₽ я покупаю программу навсегда или это ежемесячная подписка? Что будет через 6 месяцев?</summary>
+            <div class="faq-body">
+              <p><strong>600 ₽ — это единоразовая покупка самой десктопной программы Messengers Pro</strong> для Windows или macOS (включая 6 месяцев обновлений). Через 6 месяцев функционал программы <strong>не отключается</strong>, но поддержка и выход обновлений прекращаются: если Telegram, WhatsApp или MAX изменят способ отправки сообщений со своей стороны, отправка в этот мессенджер на старой сборке перестанет работать до обновления.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Чем отличается Team Desktop (1 000 ₽/мес) от Server ZeroConfig в Docker?</summary>
+            <div class="faq-body">
+              <p><strong>Team Desktop (1 000 ₽ / мес или 5 000 ₽ / 6 мес)</strong> работает <strong>только внутри десктопных приложений Windows и macOS</strong> (добавляет безлимит пользователей-операторов, безлимит админов бота и работу до 3 ПК). Серверная версия <strong>ZeroConfig</strong> для развёртывания в <strong>Docker на Linux или Windows</strong> предназначена для <strong>крупных размещений</strong> — она требует предварительного тестирования и настройки под задачу, поэтому её стоимость обсуждается индивидуально в ЛС с <a href="https://t.me/supex0" rel="noopener noreferrer">@supex0</a>.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Насколько безопасно хранить свои аккаунты Telegram и WhatsApp в программе?</summary>
+            <div class="faq-body">
+              <p>Программа работает полностью локально на вашем ПК (или вашем сервере) и никуда не передаёт сессии мессенджеров. Публичный репозиторий <a href="https://github.com/supex0/SAbsender-releases"><code>supex0/SAbsender-releases</code></a> содержит только готовые десктоп-сборки, каждая из которых автоматически проверяется на отсутствие ключей, токенов, пользовательских баз и приватного кода; проверка лицензий основана на асимметричной криптографии Ed25519.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="en" class="section" lang="en">
+      <div class="container">
+        <h2>SAbsender — Multi-Messenger Bulk Sender (EN)</h2>
+        <p class="section-lead">
+          Local-first broadcasting and smart auto-posting software for <strong>Telegram</strong>, <strong>WhatsApp</strong>, and <strong>MAX</strong> on <strong>macOS (Apple Silicon ARM64)</strong> and <strong>Windows 10/11 (x64)</strong>.
+        </p>
+        <ul class="en-list">
+          <li><strong>All messengers in one workspace:</strong> Telegram (native MTProto), WhatsApp (QR session without browser overhead), and MAX (binary WebSocket v10).</li>
+          <li><strong>Smart anti-ban scheduler:</strong> randomized intervals, timezone schedules, <code>external_msg_skip</code> silence guard, multi-card rotation, and per-account SOCKS5/HTTP(S)/IPv6 proxies.</li>
+          <li><strong>Native footprint:</strong> pure Swift/AppKit (macOS) and .NET WinForms (Windows) tray shells with <code>0% Electron</code> and <code>0.0% idle CPU</code>.</li>
+          <li><strong>Releases &amp; activation:</strong> download builds from <a href="https://github.com/supex0/SAbsender-releases/releases/latest">GitHub Releases</a> and activate Free, 3-day Trial, or Messengers Pro (600 RUB one-time) via <a href="https://t.me/Sabsender_bot" rel="noopener noreferrer">@Sabsender_bot</a>.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>SAbsender · Нативная программа для рассылки в Telegram, WhatsApp и MAX</div>
+      <div class="footer-links">
+        <a href="https://github.com/supex0/SAbsender-releases">Репозиторий</a>
+        <a href="https://github.com/supex0/SAbsender-releases/releases/latest">Релизы</a>
+        <a href="https://github.com/supex0">Автор на GitHub</a>
+        <a href="https://t.me/Sabsender_bot" rel="noopener noreferrer">@Sabsender_bot</a>
+        <a href="https://t.me/supex0" rel="noopener noreferrer">@supex0</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (async function () {
+      try {
+        const res = await fetch("https://api.github.com/repos/supex0/SAbsender-releases/releases/latest");
+        if (!res.ok) {
+          console.warn("Failed to fetch latest SAbsender release:", res.status);
+          return;
+        }
+        const release = await res.json();
+        if (release.tag_name) {
+          const badge = document.getElementById("latest-version");
+          if (badge) badge.textContent = release.tag_name;
+        }
+        const assets = Array.isArray(release.assets) ? release.assets : [];
+        const macAsset = assets.find((a) => /macOS.*ARM64\.zip$/i.test(a.name));
+        const winAsset = assets.find((a) => /Windows.*x64\.zip$/i.test(a.name));
+        if (macAsset && macAsset.browser_download_url) {
+          const macLink = document.getElementById("dl-mac");
+          if (macLink) {
+            macLink.href = macAsset.browser_download_url;
+            macLink.textContent = "Скачать для macOS (" + release.tag_name + ")";
+          }
+        }
+        if (winAsset && winAsset.browser_download_url) {
+          const winLink = document.getElementById("dl-win");
+          if (winLink) {
+            winLink.href = winAsset.browser_download_url;
+            winLink.textContent = "Скачать для Windows (" + release.tag_name + ")";
+          }
+        }
+      } catch (err) {
+        console.warn("Unable to resolve latest release asset links:", err);
+      }
+    })();
+  </script>
+</body>
+</html>

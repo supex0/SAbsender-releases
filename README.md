@@ -10,7 +10,7 @@
 [![Bot Activation](https://img.shields.io/badge/Telegram%20Bot-%40Sabsender__bot-26A5E4?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/Sabsender_bot)
 [![Support](https://img.shields.io/badge/Support%20%26%20Server-%40supex0-30d158?style=for-the-badge&logo=telegram&logoColor=white)](https://t.me/supex0)
 
-**[🇷🇺 Русский](#-о-программе-sabsender)** · **[💳 Тарифы и цены](#-тарифы-и-цены-pricing)** · **[⬇️ Скачать (macOS / Windows)](#-скачать-и-установить)** · **[🇬🇧 English](#-sabsender--multi-messenger-bulk-sender-en)** · **[❓ FAQ](#-частые-вопросы-faq)**
+**[🌐 Сайт / Docs](https://supex0.github.io/SAbsender-releases/)** · **[🇷🇺 Русский](#-о-программе-sabsender)** · **[💳 Тарифы и цены](#-тарифы-и-цены-pricing)** · **[⬇️ Скачать (macOS / Windows)](#-скачать-и-установить)** · **[🇬🇧 English](#-sabsender--multi-messenger-bulk-sender-en)** · **[❓ FAQ](#-частые-вопросы-faq)**
 
 </div>
 
@@ -69,7 +69,7 @@
 
 ## ⬇️ Скачать и установить
 
-1. Перейдите в раздел **[Latest Release (`v27.1.3`)](https://github.com/supex0/SAbsender-releases/releases/latest)** и скачайте архив для вашей системы:
+1. Перейдите в раздел **[Latest Release](https://github.com/supex0/SAbsender-releases/releases/latest)** и скачайте архив для вашей системы:
    - **macOS (Apple Silicon M1 / M2 / M3 / M4):** `SAbsender_macOS_v*_ARM64.zip`
    - **Windows 10 / 11 (64-bit):** `SAbsender_Desktop_v*_Windows_x64.zip`
 2. Распакуйте в **локальную папку** (например `~/SAbsender` на Mac или `C:\SAbsender` / `D:\SAbsender` на Windows — не запускайте из папок автосинхронизации iCloud / Google Drive во избежание блокировки БД).

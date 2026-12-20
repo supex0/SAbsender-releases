@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://supex0.github.io/SAbsender-releases/sitemap.xml
